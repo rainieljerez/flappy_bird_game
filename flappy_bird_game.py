@@ -3,13 +3,13 @@ from sys import exit
 import random
 
 # game variables
-GAME_WIDTH = 360
-GAME_HEIGHT = 640
+game_width = 360
+game_height = 640
 
 # bird class
-bird_x = GAME_WIDTH / 8
-bird_y = GAME_HEIGHT / 2
-bird_width = 34  # 17/12
+bird_x = game_width / 8
+bird_y = game_height / 2
+bird_width = 34
 bird_height = 24
 
 
@@ -20,9 +20,9 @@ class Bird(pygame.Rect):
 
 
 # pipe class
-pipe_x = GAME_WIDTH
+pipe_x = game_width
 pipe_y = 0
-pipe_width = 64  # 1/8
+pipe_width = 64
 pipe_height = 512
 
 
@@ -74,7 +74,7 @@ def move():
     bird.y += velocity_y
     bird.y = max(bird.y, 0)  # limit bird to top of canvas
 
-    if bird.y > GAME_HEIGHT:
+    if bird.y > game_height:
         game_over = True
         return
 
@@ -109,7 +109,7 @@ def create_pipes():
 
 
 pygame.init()  # always needed to initialize pygame
-window = pygame.display.set_mode((GAME_WIDTH, GAME_HEIGHT))
+window = pygame.display.set_mode((game_width, game_height))
 pygame.display.set_caption("Flappy Bird")
 clock = pygame.time.Clock()
 
